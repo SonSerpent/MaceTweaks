@@ -1,14 +1,14 @@
-name: MaceCooldown
-version: '1.0.2v'
+name: MaceTweaks
+version: '1.0.1v'
 author: 'SonSerpent.'
-main: serpent.macecooldown.MaceCooldown
+main: serpent.macetweaks.MaceTweaks
 api-version: '26.1'
 commands:
   macecfg:
-    description: Adds a cooldown to the mace.
+    description: Manage the cooldown for maces.
     usage: "/macecfg <reload|cooldown <seconds>>"
-    permission: macecooldown.admin
+    permission: macetweaks.admin
 permissions:
-  macecooldown.admin:
+  macetweaks.admin:
     description: Allows use of /macecfg
     default: op

@@ -1,4 +1,4 @@
-package serpent.macecooldown;
+package serpent.macetweaks;
 
 import com.destroystokyo.paper.event.player.PlayerPostRespawnEvent;
 import io.papermc.paper.event.entity.EntityAttemptSmashAttackEvent;
@@ -22,7 +22,7 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.plugin.java.JavaPlugin;
 
-public final class MaceCooldown extends JavaPlugin implements Listener {
+public final class MaceTweaks extends JavaPlugin implements Listener {
 
     private static final int MAX_SECONDS = 1_000_000;
 

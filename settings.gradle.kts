@@ -1,1 +1,1 @@
-rootProject.name = "MaceCooldown"
+rootProject.name = "MaceTweaks"
