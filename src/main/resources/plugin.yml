@@ -1,5 +1,5 @@
 name: MaceCooldown
-version: '1.0.0'
+version: '1.0.2v'
 author: 'SonSerpent.'
 main: serpent.macecooldown.MaceCooldown
 api-version: '26.1'
