@@ -1,7 +1,7 @@
 package serpent.macecooldown;
 
 import com.destroystokyo.paper.event.player.PlayerPostRespawnEvent;
-import io.papermc.paper.event.player.PrePlayerAttackEntityEvent;
+import io.papermc.paper.event.entity.EntityAttemptSmashAttackEvent;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -13,6 +13,7 @@ import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
+import org.bukkit.event.Event;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
@@ -46,12 +47,11 @@ public final class MaceCooldown extends JavaPlugin implements Listener {
         }
     }
 
-    @EventHandler(ignoreCancelled = true)
-    public void onPreAttack(PrePlayerAttackEntityEvent event) {
-        Player player = event.getPlayer();
-        if (holdsMace(player) && remainingMillis(player.getUniqueId()) > 0) {
-            event.setCancelled(true);
-            showCooldown(player);
+    @EventHandler
+    public void onSmashAttempt(EntityAttemptSmashAttackEvent event) {
+        if (event.getEntity() instanceof Player player
+                && remainingMillis(player.getUniqueId()) > 0) {
+            event.setResult(Event.Result.DENY);
         }
     }
 
@@ -60,16 +60,21 @@ public final class MaceCooldown extends JavaPlugin implements Listener {
     public void onMaceHit(EntityDamageByEntityEvent event) {
         if (!(event.getDamager() instanceof Player player)
                 || event.getCause() != EntityDamageEvent.DamageCause.ENTITY_ATTACK
-                || !holdsMace(player)) {
+                || !holdsMace(player)
+                || player.getFallDistance() <= 1.5f
+                || player.isGliding()
+                || remainingMillis(player.getUniqueId()) > 0) {
             return;
         }
         int seconds = cooldownSeconds();
         if (seconds == 0) {
             return;
         }
-        data.set(player.getUniqueId().toString(), System.currentTimeMillis() + seconds * 1000L);
-        saveData();
-        showCooldown(player);
+        getServer().getScheduler().runTask(this, () -> {
+            data.set(player.getUniqueId().toString(), System.currentTimeMillis() + seconds * 1000L);
+            saveData();
+            showCooldown(player);
+        });
     }
 
     @EventHandler
