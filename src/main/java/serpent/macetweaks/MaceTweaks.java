@@ -1,3 +1,6 @@
+// MaceTweaks - Copyright (C) 2026 SonSerpent
+// SPDX-License-Identifier: GPL-3.0-only
+
 package serpent.macetweaks;
 
 import com.destroystokyo.paper.event.player.PlayerPostRespawnEvent;
