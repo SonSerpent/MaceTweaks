@@ -1,0 +1,2 @@
+# Mace cooldown in seconds. Set to 0 to disable.
+cooldown-seconds: 30
