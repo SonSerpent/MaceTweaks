@@ -12,6 +12,7 @@ import java.util.List;
 import java.util.UUID;
 import java.util.logging.Level;
 import org.bukkit.Material;
+import org.bukkit.attribute.Attribute;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -55,6 +56,19 @@ public final class MaceTweaks extends JavaPlugin implements Listener {
         if (event.getEntity() instanceof Player player
                 && remainingMillis(player.getUniqueId()) > 0) {
             event.setResult(Event.Result.DENY);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onCooldownSmash(EntityDamageByEntityEvent event) {
+        if (event.getDamager() instanceof Player player
+            && event.getCause() == EntityDamageEvent.DamageCause.ENTITY_ATTACK
+            && holdsMace(player)
+            && player.getFallDistance() >= 1.5f
+            && !player.isGliding()
+            && remainingMillis(player.getUniqueId()) > 0) {
+            double normal = player.getAttribute(Attribute.ATTACK_DAMAGE).getValue();
+            event.setDamage(Math.min(event.getDamage(), normal));
         }
     }
 
